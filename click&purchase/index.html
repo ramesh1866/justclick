@@ -1,0 +1,101 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini E-Commerce Website</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Mini E-Commerce home">
+      <span class="brand-mark">M</span>
+      <span>Mini E-Commerce</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open categories" aria-expanded="false">☰</button>
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a href="#home" data-route="home">Home</a>
+      <a href="#about" data-route="about">About</a>
+      <button class="admin-open" id="adminOpen" type="button">Admin</button>
+      <a class="cart-link" href="#cart" data-route="cart" aria-label="Open cart">Cart <span id="cartCount">0</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page active" id="homePage" aria-labelledby="homeTitle">
+      <aside class="sidebar" id="sidebar" aria-label="Product categories">
+        <div class="sidebar-head"><h2>Categories</h2><button id="sidebarClose" type="button" aria-label="Close categories">×</button></div>
+        <button class="category-btn active" data-category="All">All Products</button>
+        <button class="category-btn" data-category="Ladies Dress">Ladies Dress</button>
+        <button class="category-btn" data-category="ladies hand Bags">Ladies Hand Bags</button>
+        <button class="category-btn" data-category="Ladies footwear">Ladies Footwear</button>
+        <button class="category-btn" data-category="Ladies wrest watches">Ladies Wrist Watches</button>
+        <button class="category-btn" data-category="Note Books">Note Books</button>
+        <div class="quick-links" aria-label="Quick categories">
+          <p>Quick Menu</p>
+          <button class="category-btn compact" data-category="Ladies Dress">Dress</button>
+          <button class="category-btn compact" data-category="ladies hand Bags">Bags</button>
+          <button class="category-btn compact" data-category="Note Books">Books</button>
+        </div>
+      </aside>
+      <div class="content">
+        <div class="hero">
+          <div><p class="eyebrow">Simple shopping, beautifully organized</p><h1 id="homeTitle">Mini E-Commerce Website</h1></div>
+          <div class="hero-actions"><span id="activeCategory">All Products</span><span id="productTotal">25 items</span></div>
+        </div>
+        <div class="product-grid" id="productGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="page about-page" id="aboutPage" aria-labelledby="aboutTitle">
+      <div class="about-shell">
+        <p class="eyebrow">About our shop</p>
+        <h1 id="aboutTitle">Everyday style and study essentials in one place.</h1>
+        <p>Mini E-Commerce Website is a simple online shop for browsing ladies fashion items, accessories, footwear, wrist watches, and notebooks. Customers can explore products, add them to a cart, and review their order without creating an account.</p>
+        <div class="about-grid">
+          <article><h2>Business Purpose</h2><p>To provide a clean, fast, and friendly shopping experience for small-store product catalogs.</p></article>
+          <article><h2>Owner Details</h2><p>Owner: Mini Store Admin<br>Location: Local Online Store<br>Service: Frontend shopping demo</p></article>
+          <article><h2>Contact</h2><p>Mobile: 9943059921<br>WhatsApp: 9943059921<br>Email: rameshnaidu66@gmail.com<br>Hours: 10:00 AM - 7:00 PM</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="page cart-page" id="cartPage" aria-labelledby="cartTitle">
+      <div class="cart-shell">
+        <div class="cart-header"><div><p class="eyebrow">Your bag</p><h1 id="cartTitle">Shopping Cart</h1></div><button class="ghost-btn" id="clearCartBtn" type="button">Clear Cart</button></div>
+        <div id="cartItems" class="cart-items"></div>
+        <div class="cart-summary"><span>Total</span><strong id="cartTotal">₹0</strong><button id="checkoutBtn" type="button">Checkout</button></div>
+      </div>
+    </section>
+
+    <section class="page admin-page" id="adminPage" aria-labelledby="adminTitle">
+      <div class="admin-shell">
+        <div class="admin-header"><div><p class="eyebrow">Product management</p><h1 id="adminTitle">Admin Panel</h1></div><button class="ghost-btn" id="logoutBtn" type="button">Logout</button></div>
+        <form class="product-form" id="productForm">
+          <input type="hidden" id="productId">
+          <label>Product Name<input id="productName" type="text" required placeholder="Elegant dress"></label>
+          <label>Category<select id="productCategory" required><option>Ladies Dress</option><option>ladies hand Bags</option><option>Ladies footwear</option><option>Ladies wrest watches</option><option>Note Books</option></select></label>
+          <label>Price<input id="productPrice" type="number" min="1" required placeholder="1299"></label>
+          <label>Image URL<input id="productImage" type="url" placeholder="https://example.com/product.jpg"></label>
+          <label>Upload Image<input id="productUpload" type="file" accept="image/*"></label>
+          <div class="form-actions"><button type="submit" id="saveProductBtn">Add Product</button><button class="ghost-btn" type="button" id="resetFormBtn">Reset</button></div>
+        </form>
+        <div class="admin-products" id="adminProducts"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="loginModal" aria-hidden="true" role="dialog" aria-labelledby="loginTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close login">×</button>
+      <p class="eyebrow">Admin only</p><h2 id="loginTitle">Login</h2>
+      <form id="loginForm"><label>Username<input id="username" type="text" required autocomplete="username"></label><label>Password<input id="password" type="password" required autocomplete="current-password"></label><button type="submit">Login</button></form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <footer class="site-footer"><p>© 2026 Mini E-Commerce Website. Built with HTML, CSS, JavaScript, and localStorage.</p></footer>
+  <script src="app.js"></script>
+</body>
+</html>
